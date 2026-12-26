@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A letter for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#232a44; --env:#c9d3ea; --flap:#b3c0df; --paper:#fdfcf8; --ink:#262b3d; --seal:#a83b55; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; background:var(--night); color:var(--ink); display:flex; justify-content:center; align-items:center; padding:20px; }
+
+  #intro { text-align:center; transition:opacity .4s; }
+  #envelope { position:relative; width:min(88vw,420px); aspect-ratio:3/2; border:0; background:var(--env); border-radius:6px; cursor:pointer; perspective:900px; }
+  #envelope::after { content:""; position:absolute; inset:0; background:var(--flap); opacity:.55; clip-path:polygon(0 100%,50% 45%,100% 100%); }
+  .flap { position:absolute; inset:0 0 40% 0; background:var(--flap); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .7s ease; z-index:2; }
+  .seal { position:absolute; left:50%; top:60%; transform:translate(-50%,-50%); width:62px; height:62px; border-radius:50%; background:var(--seal); color:#fff; font-size:28px; display:grid; place-items:center; z-index:3; transition:opacity .3s; }
+  .open .flap { transform:rotateX(180deg); }
+  .open .seal { opacity:0; }
+  .hint { color:var(--env); margin-top:20px; font:600 1.6rem 'Caveat',cursive; }
+
+  #letter { display:none; width:100%; max-width:640px; background:var(--paper); border-radius:4px; padding:clamp(24px,7vw,56px); font:1.05rem/1.8 'Lora',Georgia,serif; animation:rise .8s ease both; }
+  #letter p { margin-bottom:1.3em; }
+  #close { display:block; margin:32px auto 0; background:none; border:1px solid var(--ink); color:var(--ink); border-radius:30px; padding:10px 24px; font:inherit; cursor:pointer; }
+  @keyframes rise { from { opacity:0; transform:translateY(40px); } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <button id="envelope" aria-label="Open the letter">
+    <span class="flap"></span><span class="seal">♥</span>
+  </button>
+  <p class="hint">Tap to open</p>
+</div>
+
+<article id="letter">
+<p>Its been about a week now, I keep thinking what I could say to make you stay or talk with me, I keep thinking about you and if I still pop in your mind. I keep looking at IG and discord, thinking about all the moments we spent together this year, the Joji consert, the late night walks, the time we got all those cakes and made the paintings and how I butchered mine and yours came out perfect and I keep looking at them thinking about how much I miss you and want to see you again, hold your hand and kiss it. I also know it wasn't all rainbows and sunshine, I know we had our disagreements and fights, like when you wanted to sharpen the knife or after Joji or when we played how to fish, and I'm sure you could name other moments, but it also felt much better than it was before, less fights, less disagreements, I thought we were making progress and we had finally hit our break and things were going smooth. But between the moments we were together it also felt like we were just back to just texting and I know, I could have texted a lot more, shared more, sent more videos and pictures, but I also tried to get us to do more calls and play more.</p>
+
+<p>I understand love itself is not enought to make a relationship work, I know you have these feelings of doubt and this ick, but I also know that you should have come to me with that for us to talk and figure out together, every time I had some issues or feelings I came to you, like about work and these are important conversations we need to have to be able to move forward together, but instead, and maybe I'm wrong, it felt like you just tried to ignore those feelings you had and pretend they weren't there hopping they would magically vanish and eventually these feelings pilled up and became too much to ignore, maybe everything that happaned in your life, plus meeting my mother and me pushing and sending all those long texts wanting to talk gave it the last push and boom. I believe that we could have talked about these things and still can, and maybe you yourself dont even fully understand these feelings but its something we could figure out together by talking, like do you feel the ick all the time when we not together or maybe all the time but when we are together or is it that you feel these icks on specific moments like when you smell the tabaco or I make noises eating, idk but we could figure  out together and try to do something about it. Hard conversations make for healthy relationships and maybe irl or voice call is too much to begin with so we could try letters that we exchange or idk, its again something to figure out together.</p>
+
+<p>I miss you so much, and I keep wondering if you feel the same way or if you think about me or idk still wear the ring. I always knew that if things didnt work out irl there wasnt more excuses I could keep giving myself, but I also cant just turn around without trying a last time, and I just hope that somewhere there is still a part of you that loves me enought to stay and figure things out together instead of running away. I will probably hold hope till the end of Jan or Feb, and I will keep looking for work in Estonia and close by so that I can visit every other weekend, but at the same time I need to think about myself and if nothing changes max till April no job and no us, then I will probably go back to Portugal. I love you so so much and this year I got so many good memories together and I rly just hope this inst the end for us and if it is hopefully I get to see you one last time to say goodbye.</p>
+
+<button id="close">Close the letter</button>
+</article>
+
+<script>
+  const intro = document.getElementById('intro');
+  const letter = document.getElementById('letter');
+  const envelope = document.getElementById('envelope');
+
+  envelope.onclick = () => {
+    envelope.classList.add('open');
+    setTimeout(() => {
+      intro.style.display = 'none';
+      letter.style.display = 'block';
+      window.scrollTo(0, 0);
+    }, 800);
+  };
+
+  document.getElementById('close').onclick = () => {
+    letter.style.display = 'none';
+    intro.style.display = 'block';
+    envelope.classList.remove('open');
+    window.scrollTo(0, 0);
+  };
+</script>
+</body>
+</html>
